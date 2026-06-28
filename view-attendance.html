@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System - View Attendance</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>Attendance System</h1>
+            </div>
+            
+            <div class="navbar-menu">
+                <a href="index.html" class="nav-link">
+                    Dashboard
+                </a>
+                <a href="add-student.html" class="nav-link">
+                    Add Student
+                </a>
+                <a href="view-students.html" class="nav-link">
+                    View Students
+                </a>
+                <a href="mark-attendance.html" class="nav-link">
+                    Mark Attendance
+                </a>
+                <a href="view-attendance.html" class="nav-link active">
+                    View Attendance
+                </a>
+                <a href="reports.html" class="nav-link">
+                    Reports
+                </a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- View Attendance Section -->
+            <section class="content-section active">
+                <div class="section-header">
+                    <h2>View Attendance Records</h2>
+                    <p>Check attendance history and patterns</p>
+                </div>
+
+                <div class="filters">
+                    <div class="form-group">
+                        <label for="filterStudent">Filter by Student</label>
+                        <select id="filterStudent">
+                            <option value="">All Students</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterClass">Filter by Class</label>
+                        <select id="filterClass">
+                            <option value="">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterDate">Filter by Date</label>
+                        <input type="date" id="filterDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="filterMonth">Filter by Month</label>
+                        <input type="month" id="filterMonth">
+                    </div>
+                    <button class="btn btn-primary" onclick="applyFilters()">Apply Filters</button>
+                    <button class="btn btn-secondary" onclick="clearFilters()">Clear</button>
+                </div>
+
+                <div class="table-container">
+                    <table id="attendanceRecordsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                                <th>Marked By</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceRecordsBody">
+                            <tr>
+                                <td colspan="6" class="no-data">No attendance records found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/shared.js"></script>
+    <script src="js/view-attendance.js"></script>
+</body>
+</html>

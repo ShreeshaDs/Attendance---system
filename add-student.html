@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System - Add Student</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                
+                <h1>Attendance System</h1>
+            </div>
+            
+            <div class="navbar-menu">
+                <a href="index.html" class="nav-link">
+            
+                    Dashboard
+                </a>
+                <a href="add-student.html" class="nav-link active">
+                    <span class="nav-icon">+</span>
+                    Add Student
+                </a>
+                <a href="view-students.html" class="nav-link">
+                    
+                    View Students
+                </a>
+                <a href="mark-attendance.html" class="nav-link">
+                    
+                    Mark Attendance
+                </a>
+                <a href="view-attendance.html" class="nav-link">
+                   
+                    View Attendance
+                </a>
+                <a href="reports.html" class="nav-link">
+                    
+                    Reports
+                </a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="user-info">
+                    
+                    <span class="user-name" id="userName">Admin</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="logout()">
+                    <span class="btn-icon">X</span>
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Add Student Section -->
+            <section class="content-section active">
+                <div class="section-header">
+                    <h2>Add New Student</h2>
+                    <p>Register a new student in the system</p>
+                </div>
+
+                <div class="form-container">
+                    <form method="POST" action="add_student.php">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentName">Student Name *</label>
+                                <input type="text" id="studentName" name="name" required placeholder="Enter student name">
+                            </div>
+                            <div class="form-group">
+                                <label for="studentRoll">Roll Number *</label>
+                                <input type="text" id="studentRoll" name="roll_number" required placeholder="Enter roll number">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentClass">Class *</label>
+                                <input type="text" id="studentClass" name="class" required placeholder="Enter class">
+                            </div>
+                            <div class="form-group">
+                                <label for="studentEmail">Email (Optional)</label>
+                                <input type="email" id="studentEmail" name="studentEmail" placeholder="Enter email address">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentPhone">Phone (Optional)</label>
+                            <input type="tel" id="studentPhone" name="studentPhone" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentPhoto">Student Photo (Optional)</label>
+                            <input type="file" id="studentPhoto" name="studentPhoto" accept="image/*">
+                            <small>Supported formats: JPG, PNG, GIF (Max size: 5MB)</small>
+                        </div>
+                        <button type="submit" name="add_student" class="btn btn-primary">
+                            Add Student
+                        </button>
+                    </form>
+                    <div id="addStudentMessage" class="message"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/shared.js"></script>
+    <script src="js/add-student.js"></script>
+</body>
+</html>

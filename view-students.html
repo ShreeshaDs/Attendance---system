@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System - View Students</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>Attendance System</h1>
+            </div>
+            
+            <div class="navbar-menu">
+                <a href="index.html" class="nav-link">
+                    Dashboard
+                </a>
+                <a href="add-student.html" class="nav-link">
+                    Add Student
+                </a>
+                <a href="view-students.html" class="nav-link active">
+                    View Students
+                </a>
+                <a href="mark-attendance.html" class="nav-link">
+                    Mark Attendance
+                </a>
+                <a href="view-attendance.html" class="nav-link">
+                    View Attendance
+                </a>
+                <a href="reports.html" class="nav-link">
+                    Reports
+                </a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- View Students Section -->
+            <section class="content-section active">
+                <div class="section-header">
+                    <h2>View Students</h2>
+                    <p>Manage and view all registered students</p>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="studentSearch" placeholder="Search students by name, roll, or class...">
+                    </div>
+                    <div class="toolbar-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="clearStudentSearch()">Clear</button>
+                        <button class="btn btn-success btn-sm" onclick="exportStudents()">Export</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Photo</th>
+                                <th>Name</th>
+                                <th>Roll Number</th>
+                                <th>Class</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="8" class="no-data">No students found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/shared.js"></script>
+    <script src="js/view-students.js"></script>
+</body>
+</html>
